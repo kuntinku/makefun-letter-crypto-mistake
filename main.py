@@ -68,6 +68,12 @@ def main():
         print("gate check failed on written file: %s" % problem,
               file=sys.stderr)
         return 1
+    # Byte-count check: the file on disk must hold exactly the letter's
+    # bytes, so an encoding surprise cannot slip a different text past.
+    if os.path.getsize(out_path) != len(LETTER.encode("utf-8")):
+        print("byte-count check failed: file size does not match the letter",
+              file=sys.stderr)
+        return 1
 
     print("wrote %s (%d characters, %d bytes)"
           % (out_path, len(on_disk), len(on_disk.encode("utf-8"))))
